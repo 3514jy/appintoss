@@ -1,0 +1,399 @@
+/* 메인 컨테이너 */
+.app-container {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #F8F9FA;
+  min-height: 100vh;
+}
+
+.app-title {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #333;
+  font-size: 32px;
+}
+
+/* 버튼 스타일 */
+.button-container {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.button-group {
+  margin-bottom: 15px;
+}
+
+.btn-primary {
+  margin: 0 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-dad {
+  background: #4A90E2;
+}
+
+.btn-dad-remove {
+  background: #E74C3C;
+}
+
+.btn-mom {
+  background: #FF6B9D;
+}
+
+.btn-mom-remove {
+  background: #E74C3C;
+}
+
+.btn-child {
+  margin: 0 5px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-child-brother {
+  background: #4A90E2;
+}
+
+.btn-child-sister {
+  background: #FF6B9D;
+}
+
+.btn-child-younger-brother {
+  background: #9B59B6;
+}
+
+.btn-child-younger-sister {
+  background: #E91E63;
+}
+
+.btn-dog {
+  background: #F4A460;
+}
+
+/* 가족 사진 - 액자 스타일 */
+.family-photo-frame {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  borderRadius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.5);
+  border: 12px solid #8B4513;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.frame-border-effect {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 2px solid #D2691E;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.empty-message {
+  font-size: 18px;
+  color: #666;
+  text-align: center;
+}
+
+/* 가족 구성원 레이아웃 */
+.family-members-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.parents-row {
+  display: flex;
+  gap: 0px;
+  justify-content: center;
+}
+
+.children-row {
+  display: flex;
+  gap: 0px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dogs-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* 가족 구성원 카드 */
+.member-card {
+  text-align: center;
+  padding: 5px;
+  background: transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  margin: -15px;
+}
+
+.member-card.selected {
+  background: rgba(255, 215, 0, 0.3);
+  border: 3px solid #FFD700;
+}
+
+.member-card.parent {
+  padding: 5px;
+  margin: -20px;
+}
+
+.member-card.child {
+  padding: 5px;
+  margin: -15px;
+}
+
+.member-label {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.child-label {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 강아지 스타일 */
+.dog-overlay {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  padding: 4px;
+  z-index: 10;
+}
+
+.dog-overlay.selected {
+  background: rgba(255, 249, 230, 0.8);
+  border: 2px solid #FFD93D;
+}
+
+.dog-overlay.small {
+  top: 52%;
+  font-size: 26px;
+  padding: 3px;
+}
+
+.dog-standalone {
+  font-size: 48px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  padding: 10px;
+  border: 2px solid #DDD;
+}
+
+.dog-standalone.selected {
+  background: rgba(255, 249, 230, 0.9);
+  border: 3px solid #FFD93D;
+}
+
+/* 저장 버튼 */
+.save-button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.btn-save {
+  padding: 16px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 커스터마이징 패널 */
+.customize-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 30px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  border-radius: 24px 24px 0 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.customize-panel-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  margin: 0;
+  color: #333;
+}
+
+.btn-close {
+  padding: 8px 16px;
+  background: #E0E0E0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* 커스터마이징 옵션 */
+.customize-section {
+  margin-bottom: 20px;
+}
+
+.customize-section.name-section {
+  padding: 15px;
+  background: #F0F8FF;
+  border-radius: 12px;
+}
+
+.section-title {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #666;
+}
+
+.input-name {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #DDD;
+  border-radius: 8px;
+  outline: none;
+}
+
+/* 색상 버튼 */
+.color-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-color {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #DDD;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.btn-color.selected {
+  border: 4px solid #333;
+}
+
+.btn-color-small {
+  width: 40px;
+  height: 40px;
+}
+
+/* 일반 옵션 버튼 */
+.option-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-option {
+  padding: 10px 20px;
+  background: #F0F0F0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.btn-option.selected {
+  background: #FFD93D;
+  font-weight: bold;
+}
+
+.btn-option-small {
+  padding: 10px 16px;
+}
+
+/* 삭제 버튼 */
+.delete-button-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-delete {
+  padding: 12px 30px;
+  background: #E74C3C;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 강아지 패널 */
+.dog-panel {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #F0F8FF;
+  border-radius: 12px;
+}
+
+.dog-type-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-dog-type {
+  padding: 12px;
+  font-size: 36px;
+  background: #F0F0F0;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn-dog-type.selected {
+  background: #FFD93D;
+}
